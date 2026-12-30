@@ -32,3 +32,11 @@ Use consistent, fully qualified names and include references from types and bodi
 Removed and added sets describe reachability by name after subtracting the fixed closure. Counts do not predict kernel instructions. A short proof can require expensive definitional equality. Review new dependencies alongside removed ones, and validate each candidate independently with the original checker.
 
 For integration, export graphs from an existing collector and call compare(before, after) in closure.py. Keep instrumentation and manifests outside the final Lean source. See [measurement notes](MEASUREMENTS.md).
+
+## Proof bodies with unchanged dependencies
+
+Use complete lean4export 3.1.0 NDJSON exports with matching metadata. For example, run
+
+    python3 proof_changes.py before.ndjson after.ndjson --root Goal --fixed Base
+
+The comparison follows the named roots and excludes the closure of the fixed declarations. It checks signatures and direct references separately from the body. A theorem in `same_edges_changed_proofs` has different expression structure despite retaining its signature and direct references. Export numbering, node sharing and local binder names can vary. Check both exports with the original verifier and measure replay costs separately.
