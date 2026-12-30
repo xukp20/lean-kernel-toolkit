@@ -2,7 +2,11 @@
 
 Offline utilities for reviewing Lean proof changes. The first tool compares declaration dependencies across two snapshots. It helps answer whether removing a reference from one proof frees any dependencies when other declarations still refer to them.
 
-## Quick start
+## Reversible source edits
+
+[Apply and reverse a batch of UTF-8 edits](REWRITE.md) with exact source checks and a byte-offset map. The tool works offline. Validate the resulting source separately with your original checker.
+
+## Graph comparison
 
 Python 3.10+ and its standard library suffice for the graph comparison.
 
