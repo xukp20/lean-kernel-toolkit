@@ -1,0 +1,10 @@
+{
+  "roots": ["left", "right"],
+  "fixed": ["statement"],
+  "deps": {
+    "statement": ["base"], "base": [],
+    "left": ["statement", "old", "shared"],
+    "right": ["statement", "shared"],
+    "old": ["base"], "shared": ["base"]
+  }
+}
